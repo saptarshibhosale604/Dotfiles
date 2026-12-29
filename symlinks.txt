@@ -26,3 +26,6 @@ ln -s ~/Dotfiles/Bashrc/bashrc ~/.bashrc
 ln -s ~/Dotfiles/Dunst ~/.config/dunst
 
 
+
+-- I3
+ln -s ~/Dotfiles/I3/config ~/.config/i3/config

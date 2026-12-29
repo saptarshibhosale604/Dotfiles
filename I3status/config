@@ -6,6 +6,7 @@ order += "load"
 order += "tztime local"
 
 general {
+    output_format = "i3bar"
     colors = true
     interval = 5
     separator = " | "

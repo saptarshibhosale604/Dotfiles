@@ -1,0 +1,91 @@
+* {
+    /* Catppuccin Mocha palette */
+    base:     #1e1e2e;
+    mantle:   #181825;
+    crust:    #11111b;
+    text:     #cdd6f4;
+    subtext0: #a6adc8;
+    lavender: #b4befe;
+    mauve:    #cba6f7;
+    red:      #f38ba8;
+
+    /* Translucent base (mirrors Wofi rgba(30,30,46,0.5) approximation) */
+    base-translucent: rgba(30, 30, 46, 0.85);
+
+    font: "Inconsolata Nerd Font 14";
+    background-color: transparent;
+    text-color: @text;
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 750px;
+    height: 400px;
+    margin: 50px;
+    padding: 10px;
+    border: 2px solid;
+    border-color: @lavender;
+    border-radius: 6px;
+    background-color: @base-translucent;
+}
+
+mainbox {
+    spacing: 10px;
+    background-color: transparent;
+    children: [ "inputbar", "listview" ];
+}
+
+inputbar {
+    padding: 8px 12px;
+    border: 1px solid;
+    border-color: @subtext0;
+    border-radius: 4px;
+    background-color: @mantle;
+    text-color: @text;
+    children: [ "prompt", "entry" ];
+}
+
+prompt {
+    padding: 0 8px 0 0;
+    text-color: @lavender;
+}
+
+entry {
+    placeholder: "Search apps...";
+    placeholder-color: @subtext0;
+    text-color: @text;
+}
+
+listview {
+    columns: 2;
+    lines: 6;
+    spacing: 8px;
+    scrollbar: false;
+    background-color: transparent;
+}
+
+element {
+    padding: 8px 10px;
+    border: 1px solid;
+    border-color: transparent;
+    border-radius: 4px;
+    background-color: @base;
+    text-color: @text;
+}
+
+element selected {
+    border-color: @lavender;
+    background-color: @mantle;
+    text-color: @mauve;
+}
+
+element-icon {
+    size: 20px;
+    margin: 0 8px 0 0;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color: inherit;
+}

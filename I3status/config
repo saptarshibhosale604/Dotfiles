@@ -1,0 +1,37 @@
+order += "wireless _first_"
+order += "battery all"
+order += "disk /"
+order += "memory"
+order += "load"
+order += "tztime local"
+
+general {
+    colors = true
+    interval = 5
+    separator = " | "
+}
+
+wireless _first_ {
+    format_up = ": %essid (%quality) %ip"
+    format_down = ": down"
+}
+
+battery all {
+    format = ": %status %percentage"
+}
+
+disk "/" {
+    format = ": %avail"
+}
+
+memory {
+    format = ": %available / %total"
+}
+
+load {
+    format = ": %1min"
+}
+
+tztime local {
+    format = ": %Y-%m-%d %H:%M:%S"
+}

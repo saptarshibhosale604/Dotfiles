@@ -197,6 +197,8 @@ bar {
         position top
         mode hide
         status_command i3status
+        font pango:JetBrainsMono Nerd Font 10
+        tray_padding 0
 }
 
 # Power menu

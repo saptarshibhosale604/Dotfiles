@@ -29,3 +29,9 @@ ln -s ~/Dotfiles/Dunst ~/.config/dunst
 
 -- I3
 ln -s ~/Dotfiles/I3/config ~/.config/i3/config
+
+-- I3status
+ln -s ~/Dotfiles/I3status/config ~/.config/i3status/config
+
+-- Git
+ln -s ~/Dotfiles/Git/gitconfig ~/.gitconfig

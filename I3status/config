@@ -22,11 +22,11 @@ battery all {
 }
 
 disk "/" {
-    format = ": %avail"
+    format = ": %used / %total"
 }
 
 memory {
-    format = ": %available / %total"
+    format = ": %used / %total"
 }
 
 load {

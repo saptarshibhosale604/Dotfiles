@@ -166,8 +166,8 @@ bindsym $mod+Shift+r restart
 # exit i3 (logs you out of your X session)
 bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
 
-# toggle bar visibility
-bindsym $mod+b bar mode toggle
+# Cycle bar visibility and i3status storage/RAM format
+bindsym $mod+b exec --no-startup-id ~/.config/i3/bar-cycle.sh next
 
 # resize window (you can also use the mouse for that)
 mode "resize" {
@@ -200,8 +200,8 @@ mode "resize" {
 # finds out, if available)
 bar {
         position top
-        mode hide
-        status_command i3status
+        mode invisible
+        status_command ~/.config/i3/status-wrapper.sh
         font pango:JetBrainsMono Nerd Font 10
         tray_padding 0
 }
@@ -226,5 +226,8 @@ bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOU
 # Cursor
 exec_always --no-startup-id xrdb -merge ~/.Xresources
 exec_always --no-startup-id xsetroot -cursor_name left_ptr
+
+# Start with bar hidden and default usage config staged
+exec_always --no-startup-id ~/.config/i3/bar-cycle.sh init
 
 

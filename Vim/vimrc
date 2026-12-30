@@ -13,3 +13,27 @@ set undofile " Persist undo history across Vim sessions
 set foldmethod=indent " Create folds automatically based on indentation
 set foldlevelstart=99 " Open all folds by default when loading a file
 "set foldminlines=1 
+
+if has('terminal') && executable('fzf')
+  function! s:OpenFuzzyResult(tmp, job, status) abort
+    if filereadable(a:tmp)
+      let l:lines = readfile(a:tmp)
+      call delete(a:tmp)
+      if !empty(l:lines) && !empty(l:lines[0])
+        execute 'tabedit ' . fnameescape(l:lines[0])
+      endif
+    endif
+  endfunction
+
+  function! FuzzyFindFile(query) abort
+    let l:tmp = tempname()
+    let l:q = empty(a:query) ? '' : ' -q ' . shellescape(a:query)
+    let l:cmd = 'find . -not -path "*/.git/*" -type f | fzf' . l:q . ' > ' . shellescape(l:tmp)
+    call term_start(['bash', '-c', l:cmd], {
+          \ 'term_finish': 'close',
+          \ 'exit_cb': function('s:OpenFuzzyResult', [l:tmp])
+          \ })
+  endfunction
+
+  command! -nargs=? Fff call FuzzyFindFile(<q-args>)
+endif

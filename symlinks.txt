@@ -32,6 +32,12 @@ ln -s ~/Dotfiles/I3/config ~/.config/i3/config
 
 -- I3status
 ln -s ~/Dotfiles/I3status/config ~/.config/i3status/config
+ln -s ~/Dotfiles/I3status/usage.conf ~/.config/i3status/usage.conf
+ln -s ~/Dotfiles/I3status/percent.conf ~/.config/i3status/percent.conf
+
+-- I3 Scripts
+ln -s ~/Dotfiles/Scripts/bar-cycle.sh ~/.config/i3/bar-cycle.sh
+ln -s ~/Dotfiles/Scripts/status-wrapper.sh ~/.config/i3/status-wrapper.sh
 
 -- Git
 ln -s ~/Dotfiles/Git/gitconfig ~/.gitconfig

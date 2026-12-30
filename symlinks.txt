@@ -39,6 +39,11 @@ ln -s ~/Dotfiles/I3status/percent.conf ~/.config/i3status/percent.conf
 ln -s ~/Dotfiles/Scripts/bar-cycle.sh ~/.config/i3/bar-cycle.sh
 ln -s ~/Dotfiles/Scripts/status-wrapper.sh ~/.config/i3/status-wrapper.sh
 
+-- NixOS (Option A - Symlink)
+# Backup: sudo mv /etc/nixos/configuration.nix /etc/nixos/configuration.nix.bak
+# Symlink: sudo ln -s /home/ssblinux/Dotfiles/NixOS/configuration.nix /etc/nixos/configuration.nix
+# Note: hardware-configuration.nix remains in /etc/nixos/ unless refactored into imports.
+
 -- Git
 ln -s ~/Dotfiles/Git/gitconfig ~/.gitconfig
 

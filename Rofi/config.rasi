@@ -8,3 +8,4 @@ configuration {
 }
 
 @theme "./theme.rasi"
+@import "/home/ssblinux/Dotfiles/Rofi/wallpaper-config.rasi"

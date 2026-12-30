@@ -21,7 +21,7 @@ window {
     location: center;
     anchor: center;
     width: 750px;
-    height: 400px;
+    height: 800px;
     margin: 50px;
     padding: 10px;
     border: 2px solid;

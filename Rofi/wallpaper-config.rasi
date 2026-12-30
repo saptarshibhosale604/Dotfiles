@@ -1,0 +1,16 @@
+/* Thumbnail & sizing overrides for wallpaper script mode */
+listview {
+    columns: 2;
+    lines: 6;
+    fixed-height: true;
+}
+
+element {
+    orientation: horizontal;
+    padding: 6px;
+}
+
+element-icon {
+    size: 96px;
+    margin: 0 10px 0 0;
+}

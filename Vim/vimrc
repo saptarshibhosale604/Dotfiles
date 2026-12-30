@@ -1,0 +1,15 @@
+set nocompatible " Disable legacy Vi compatibility and enable full Vim behavior
+syntax on " Enable filetype syntax highlighting
+set number " Show absolute line numbers in the gutter
+set relativenumber " Show relative line numbers for faster motion counts
+set incsearch " Highlight and jump to search matches while typing
+set hlsearch " Highlight all matches of the current search pattern
+set ignorecase " Ignore case when searching by default
+set laststatus=2 " Always display the status line even for a single window
+set showcmd " Show partial commands in the lower-right corner
+set showmode " Display the current editing mode on the bottom line
+set history=1000 " Keep up to 1000 command and search history entries
+set undofile " Persist undo history across Vim sessions
+set foldmethod=indent " Create folds automatically based on indentation
+set foldlevelstart=99 " Open all folds by default when loading a file
+"set foldminlines=1 

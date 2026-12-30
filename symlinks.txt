@@ -35,3 +35,9 @@ ln -s ~/Dotfiles/I3status/config ~/.config/i3status/config
 
 -- Git
 ln -s ~/Dotfiles/Git/gitconfig ~/.gitconfig
+
+-- Xresources
+ln -s ~/Dotfiles/Xresources/Xresources ~/.Xresources
+
+-- Vim
+ln -s ~/Dotfiles/Vim/vimrc ~/.vimrc

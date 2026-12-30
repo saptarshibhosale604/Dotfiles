@@ -10,6 +10,7 @@ A centralized repository for personal system configuration files (dotfiles), she
 - **Status Bar & UI:** Wayland bar (`Waybar/`), Wofi app launcher (`Wofi/`), Dunst notifications (`Dunst/`)
 - **Terminals & Shells:** Kitty terminal (`Kitty/`), Zsh (`Zshrc/`), Bash (`Bashrc/`)
 - **Editors & Utilities:** Neovim (`Nvim/`), Htop (`Htop/`)
+- **X11 Configuration:** Xresources cursor theme and size (`Xresources/`)
 - **Automation & Setup:** Custom shell scripts (`Scripts/`)
 
 ---
@@ -24,6 +25,7 @@ A centralized repository for personal system configuration files (dotfiles), she
 - `Wofi/`: Wofi application launcher configuration
 - `Dunst/`: Dunst notification daemon configuration
 - `Htop/`: Htop system monitor configuration
+- `Xresources/`: X11 cursor theme and size configuration (`Xresources`)
 - `Scripts/`: Automation scripts (e.g., `setup_zsh_config.sh`)
 - `symlinks.txt`: Documentation of symbolic links connecting dotfiles to `~/.config/`, `~/.zshrc`, etc.
 - `README.md`: Git SSH authentication guide and setup instructions

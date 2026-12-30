@@ -1,5 +1,5 @@
 configuration {
-    modi: "drun,run";
+    modi: "drun,run,wallpaper:/home/ssblinux/Dotfiles/Scripts/rofi-wallpaper-selector.sh";
     show-icons: true;
     terminal: "kitty";
     drun-display-format: "{name}";

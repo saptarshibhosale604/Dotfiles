@@ -7,6 +7,35 @@ Rofi launcher setup mirroring the Wofi configuration in `../Wofi/` for X11/i3 en
 - `config.rasi` — Launcher modes, `kitty` terminal, case-insensitive matching, and theme import.
 - `theme.rasi` — Catppuccin Mocha palette, layout geometry (`750px` × `400px`), and element/focus rules.
 
+## Wallpaper Selector
+
+A Rofi script-mode wallpaper selector is provided via `/home/ssblinux/Dotfiles/Scripts/rofi-wallpaper-selector.sh`.
+
+### Usage
+
+```bash
+rofi -show wallpaper
+```
+
+### Behavior
+
+1. Rofi launches the `wallpaper` modi and calls the script with no arguments.
+2. The script scans `WALLPAPER_DIR` (default: `/home/ssblinux/Downloads/Wallpaper`) for `*.jpg`, `*.jpeg`, `*.png`, `*.webp` images and emits their relative paths to Rofi's listview.
+3. Selecting an entry applies the wallpaper via `feh --bg-fill` and writes the full path to `STATE_FILE` (default: `$XDG_STATE_HOME/wallpaper/last_path`, overridable via `WALLPAPER_STATE_FILE`).
+4. Rofi closes cleanly on successful apply.
+
+### Environment Variables
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `WALLPAPER_DIR` | `/home/ssblinux/Downloads/Wallpaper` | Directory to scan for wallpaper images |
+| `WALLPAPER_STATE_FILE` | `$XDG_STATE_HOME/wallpaper/last_path` | Path to store the last applied wallpaper |
+
+### Notes
+
+- Selections are keyed by **relative path** from `WALLPAPER_DIR`, so duplicate filenames in subdirectories do not collide.
+- Existing `wallpaper-selector.sh` (random picker) and `i3status-wallpaper.sh` (i3bar toggle) remain untouched and backward compatible.
+
 ## Symlink Setup
 
 ```bash

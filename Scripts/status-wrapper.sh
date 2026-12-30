@@ -40,28 +40,24 @@ cleanup() {
 trap 'on_signal' USR1 HUP
 trap 'cleanup' INT TERM EXIT
 
-# Emit the i3bar JSON header once
-printf '{"version":1}\n[\n'
+# Emit the i3bar JSON header once. The empty first array means every
+# later status line can safely start with a comma.
+printf '{"version":1}\n[\n[]\n'
 
 while true; do
-    cfg="$(current_cfg)"
     reload_requested=0
+    cfg="$(current_cfg)"
 
-    stdbuf -oL i3status -c "$cfg" | stdbuf -oL awk '
-        BEGIN { started = 0 }
-        NR == 1 && /^\{"version":1\}/ { next }
-        NR == 2 && /^\[[[:space:]]*$/ { next }
-        {
-            if (started == 1 && /^\[/) {
-                sub(/^\[/, ",")
-            }
-            if (/^\[/ || /^,\[/) {
-                started = 1
-            }
-            print
+    # Keep only status arrays (this drops i3status's own header) and give
+    # each one exactly one leading comma, including the first after a reload.
+    # Process substitution makes $! the PID of i3status rather than awk.
+    stdbuf -oL i3status -c "$cfg" > >(awk '
+        /^,?\[.*\]$/ {
+            sub(/^,/, "")
+            print "," $0
             fflush()
         }
-    ' &
+    ') &
     child_pid=$!
 
     wait "$child_pid" 2>/dev/null || true

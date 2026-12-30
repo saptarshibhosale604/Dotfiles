@@ -15,11 +15,14 @@ fi
 case "${1:-next}" in
     init)
         state=0
+        printf '%s\n' "$state" > "$STATE_FILE"
         ln -sf "$USAGE_CFG" "$ACTIVE_CFG"
         i3-msg -q "bar mode invisible"
         ;;
     next)
         state=$(( (state + 1) % 3 ))
+        # Save before signalling: the wrapper reads this file to pick a config
+        printf '%s\n' "$state" > "$STATE_FILE"
         case "$state" in
             0)
                 # Hidden
@@ -40,5 +43,3 @@ case "${1:-next}" in
         esac
         ;;
 esac
-
-printf '%s\n' "$state" > "$STATE_FILE"

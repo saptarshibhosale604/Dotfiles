@@ -49,6 +49,8 @@ bindsym $mod+Return exec --no-startup-id kitty
 bindsym $mod+Shift+q kill
 
 # start dmenu (a program launcher)
+exec --no-startup-id sh -c 'feh --bg-fill "$(~/Dotfiles/Scripts/wallpaper-selector.sh)"'
+
 bindsym $mod+slash exec --no-startup-id rofi -show drun
 bindsym $mod+Shift+w exec --no-startup-id rofi -show wallpaper
 # A more modern dmenu replacement is rofi:

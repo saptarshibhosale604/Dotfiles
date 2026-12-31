@@ -54,30 +54,16 @@ def main() -> None:
     home = Path.home()
 
     email = ask_required("Enter GitHub email")
-    repo_name = ask_required("Enter repository name")
 
     explain = ask_yes_no(
         "Would you like to explain each step before running?",
         default=True,
     )
 
-    key_dir = home / ".ssh" / "GitAuthentication" / repo_name
-    key_path = key_dir / "id_rsa"
+    key_path = home / ".ssh" / "id_rsa"
     pub_key_path = Path(f"{key_path}.pub")
 
-    # Step 1: Create directory
-    step1_desc = "Create a directory for the SSH key pair."
-    step1_display = f"mkdir -p {key_dir}"
-
-    def step1_action() -> int:
-        key_dir.mkdir(parents=True, exist_ok=True)
-        if not is_windows:
-            os.chmod(home / ".ssh", 0o700)
-            os.chmod(key_dir, 0o700)
-        print(f"Directory ready: {key_dir}")
-        return 0
-
-    # Step 2: Generate RSA key pair
+    # Step 1: Generate RSA key pair
     step2_cmd = [
         "ssh-keygen",
         "-t",
@@ -86,13 +72,11 @@ def main() -> None:
         "4096",
         "-C",
         email,
-        "-f",
-        str(key_path),
     ]
-    step2_desc = "Generate a 4096-bit RSA SSH key pair."
+    step2_desc = "Generate a 4096-bit RSA SSH key pair at default location."
     step2_display = " ".join(shlex.quote(part) for part in step2_cmd)
 
-    # Step 3: Start ssh-agent and add key
+    # Step 2: Start ssh-agent and add key
     if is_windows:
         step3_desc = "Start the OpenSSH Authentication Agent service (Windows) and add the key."
         step3_display = (
@@ -123,7 +107,7 @@ def main() -> None:
             )
             return run_command(["sh", "-c", shell_cmd])
 
-    # Step 4: Display public key
+    # Step 3: Display public key
     step4_desc = "Display the public key so you can copy it to GitHub."
     step4_display = (
         f'type "{pub_key_path}"' if is_windows else f"cat {shlex.quote(str(pub_key_path))}"
@@ -136,7 +120,7 @@ def main() -> None:
         print(pub_key_path.read_text(encoding="utf-8").strip())
         return 0
 
-    # Step 5: Manual GitHub instructions
+    # Step 4: Manual GitHub instructions
     step5_desc = (
         "Add the public key to GitHub: "
         "GitHub > Settings > SSH and GPG keys > New SSH key > Paste the key > Save."
@@ -147,24 +131,23 @@ def main() -> None:
         print("Open https://github.com/settings/keys and add the public key printed above.")
         return 0
 
-    # Step 6: Test SSH connection to GitHub
+    # Step 5: Test SSH connection to GitHub
     step6_cmd = ["ssh", "-T", "git@github.com"]
     step6_desc = "Test SSH authentication against GitHub."
     step6_display = " ".join(step6_cmd)
 
     steps = [
-        ("Step 1: Create Key Directory", step1_desc, step1_display, step1_action),
         (
-            "Step 2: Generate SSH Key Pair",
+            "Step 1: Generate SSH Key Pair",
             step2_desc,
             step2_display,
             lambda: run_command(step2_cmd),
         ),
-        ("Step 3: Start SSH Agent & Add Key", step3_desc, step3_display, step3_action),
-        ("Step 4: Show Public Key", step4_desc, step4_display, step4_action),
-        ("Step 5: Add Key to GitHub", step5_desc, step5_display, step5_action),
+        ("Step 2: Start SSH Agent & Add Key", step3_desc, step3_display, step3_action),
+        ("Step 3: Show Public Key", step4_desc, step4_display, step4_action),
+        ("Step 4: Add Key to GitHub", step5_desc, step5_display, step5_action),
         (
-            "Step 6: Test GitHub Connection",
+            "Step 5: Test GitHub Connection",
             step6_desc,
             step6_display,
             lambda: run_command(step6_cmd),
@@ -182,7 +165,7 @@ def main() -> None:
             continue
 
         code = action()
-        if code != 0 and title != "Step 6: Test GitHub Connection":
+        if code != 0 and title != "Step 5: Test GitHub Connection":
             print(f"Step exited with code {code}.")
             if not ask_yes_no("Continue to next step anyway?", default=False):
                 break

@@ -16,11 +16,11 @@ ln -s ~/Dotfiles/Kitty ~/.config/kitty
 -- Htop
 ln -s ~/Dotfiles/Htop ~/.config/htop
 
--- Zshrc
-ln -s ~/Dotfiles/Zshrc/zshrc ~/.zshrc
+-- Zsh
+ln -s ~/Dotfiles/Zsh/zshrc ~/.zshrc
 
--- Bashrc
-ln -s ~/Dotfiles/Bashrc/bashrc ~/.bashrc
+-- Bash
+ln -s ~/Dotfiles/Bash/bashrc ~/.bashrc
 
 -- Dunst
 ln -s ~/Dotfiles/Dunst ~/.config/dunst

@@ -8,7 +8,7 @@ A centralized repository for personal system configuration files (dotfiles), she
 ## 🛠️ Technology Stack & Components
 - **Window Manager & Compositor:** Hyprland (`Hypr/`)
 - **Status Bar & UI:** Wayland bar (`Waybar/`), Wofi app launcher (`Wofi/`), Dunst notifications (`Dunst/`)
-- **Terminals & Shells:** Kitty terminal (`Kitty/`), Zsh (`Zshrc/`), Bash (`Bashrc/`)
+- **Terminals & Shells:** Kitty terminal (`Kitty/`), Zsh (`Zsh/`), Bash (`Bash/`)
 - **Editors & Utilities:** Neovim (`Nvim/`), Htop (`Htop/`)
 - **X11 Configuration:** Xresources cursor theme and size (`Xresources/`)
 - **Automation & Setup:** Custom shell scripts (`Scripts/`)
@@ -18,8 +18,8 @@ A centralized repository for personal system configuration files (dotfiles), she
 ## 📂 Project Structure & Key Directories
 - `Hypr/`: Hyprland configuration (`hyprland.conf`, `hypridle.conf`, `hyprlock.conf`, `hyprpaper.conf`, custom scripts)
 - `Waybar/`: Wayland status bar configuration (`config.jsonc`, `style.css`)
-- `Zshrc/`: Zsh shell configuration and plugins (`zshrc`)
-- `Bashrc/`: Bash shell configuration (`bashrc`)
+- `Zsh/`: Zsh shell configuration and plugins (`zshrc`)
+- `Bash/`: Bash shell configuration (`bashrc`)
 - `Nvim/`: Neovim text editor configuration
 - `Kitty/`: Kitty terminal emulator configuration
 - `Wofi/`: Wofi application launcher configuration

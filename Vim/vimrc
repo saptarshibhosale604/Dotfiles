@@ -1,3 +1,6 @@
+let mapleader = " "
+let maplocalleader = " "
+
 set nocompatible " Disable legacy Vi compatibility and enable full Vim behavior
 syntax on " Enable filetype syntax highlighting
 set number " Show absolute line numbers in the gutter
@@ -13,6 +16,11 @@ set undofile " Persist undo history across Vim sessions
 set foldmethod=indent " Create folds automatically based on indentation
 set foldlevelstart=99 " Open all folds by default when loading a file
 "set foldminlines=1 
+
+set scrolloff=10 " Keeps context lines above/below cursor
+
+inoremap ;; <Esc>
+vnoremap <leader>t :Tabularize /\|<CR>
 
 if has('terminal') && executable('fzf')
   function! s:OpenFuzzyResult(tmp, job, status) abort
@@ -37,3 +45,16 @@ if has('terminal') && executable('fzf')
 
   command! -nargs=? Fff call FuzzyFindFile(<q-args>)
 endif
+
+" =============================================================================
+" vim-markdown - conceal & styling
+" =============================================================================
+let g:vim_markdown_math = 1
+let g:vim_markdown_strikethrough = 1
+let g:vim_markdown_frontmatter = 1
+let g:vim_markdown_folding_disabled = 1
+
+augroup MarkdownStyling
+  autocmd!
+  autocmd FileType markdown setlocal conceallevel=2 concealcursor=
+augroup END

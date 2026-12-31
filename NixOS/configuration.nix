@@ -28,7 +28,7 @@
   time.timeZone = "Asia/Kolkata";
 
   # Select internationalisation properties.
-  i18n.defaultLocale = "en_IN";
+  i18n.defaultLocale = "en_US.UTF-8";
 
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "en_IN";
@@ -66,8 +66,6 @@
     extraPackages = with pkgs; [
         rofi           # modern launcher (replaces dmenu)
         dmenu          # fallback / compatibility
-        kitty          # modern GPU-accelerated terminal
-        picom          # compositor (transparency, shadows, vsync)
         i3status       # default bar backend
         i3lock         # screen lock
         xss-lock       # idle/lock hook
@@ -146,14 +144,30 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-    vim-full # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    (pkgs.vim-full.customize {
+      name = "vim";
+      vimrcConfig = {
+	customRC = ''
+          if filereadable(expand("~/.vimrc"))
+            source ~/.vimrc
+          endif
+        '';
+        packages.myVimPackage = with pkgs.vimPlugins; {
+          start = [
+            vim-markdown
+            tabular # optional companion recommended by vim-markdown
+          ];
+        };
+      };
+    })
     brave
     fastfetch
     (lib.getBin python312) # or: python312.out
     git
     kitty          # modern GPU-accelerated terminal
     picom          # compositor (transparency, shadows, vsync)
-    cliphist       # clipboard history (rofi-integratable)
+    clipmenu       # X11 clipboard history manager
+    xclip          # X11 clipboard injection
     wl-clipboard   # Wayland clipboard tools (works on X11 too)
     brightnessctl  # hardware brightness control
     playerctl      # media player control (play/pause/next)
@@ -167,7 +181,6 @@
     cloudflared
     bibata-cursors
     xorg.xsetroot
-    zsh
   #   wget
   ];
 

@@ -90,8 +90,8 @@ source $ZSH/oh-my-zsh.sh
 # else
 #   export EDITOR='nvim'
 # fi
-export EDITOR=nvim
-export VISUAL=nvim
+export EDITOR=vim
+export VISUAL=vim
 
 
 # Compilation flags
@@ -120,8 +120,8 @@ export VISUAL=nvim
 #
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-autoload -Uz compinit
-compinit
+#autoload -Uz compinit
+#compinit
 
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -167,19 +167,29 @@ bindkey '^[[Z' autosuggest-accept
 #                             #
 # # # # # # # # # # # # # # # 
 
-alias v="nvim"
+alias v="vim"
 alias vCreateSectionHeading="~/Dotfiles/Nvim/Scripts/createSectionHeading.sh"
 
-alias sp="sudo pacman -S"
+#alias sp="sudo pacman -S"
 alias rm='trash'
 alias trash-size="du -sh ~/.local/share/Trash/files"
 
 alias appAndroidStudio='~/Downloads/Softwares/android-studio/bin/studio'
 
-export PATH="$PATH:/home/ssbArch/Dotfiles/Nvim/Scripts"
-export PATH="$PATH:/home/ssbArch/Dotfiles/Hypr/Scripts"
+#export PATH="$PATH:/home/ssbArch/Dotfiles/Nvim/Scripts"
+#export PATH="$PATH:/home/ssbArch/Dotfiles/Hypr/Scripts"
 
 alias personalAssistant="cd ~/PersonalAssistant && source venv/bin/activate && python -m UI.cli"
 alias customKeyboard="sudo python ~/CustomKeyboard/main.py"
+
+alias joeWebUI="cd ~/PersonalAssistant && source .venv/bin/activate && python Script/Start/webui.py"
+
+# zoxide - smarter cd command
+
+if command -v zoxide &> /dev/null; then
+    eval "$(zoxide init zsh)"
+    alias cd="z"
+    alias cdi="zi"
+fi
 
 

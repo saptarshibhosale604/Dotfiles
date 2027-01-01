@@ -18,6 +18,10 @@ set foldlevelstart=99 " Open all folds by default when loading a file
 "set foldminlines=1 
 
 set scrolloff=10 " Keeps context lines above/below cursor
+set expandtab     " Insert spaces instead of tab characters
+set shiftwidth=2  " Number of spaces used by >>, <<, and auto-indent
+set tabstop=2     " Number of spaces a literal <Tab> character displays as
+set softtabstop=2 " Number of spaces inserted/deleted when pressing Tab/Backspace
 
 inoremap ;; <Esc>
 vnoremap <leader>t :Tabularize /\|<CR>
@@ -44,6 +48,7 @@ if has('terminal') && executable('fzf')
   endfunction
 
   command! -nargs=? Fff call FuzzyFindFile(<q-args>)
+  nnoremap <leader>/ :call FuzzyFindFile('')<CR>
 endif
 
 " =============================================================================

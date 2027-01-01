@@ -38,6 +38,7 @@ ln -s ~/Dotfiles/I3status/percent.conf ~/.config/i3status/percent.conf
 -- I3 Scripts
 ln -s ~/Dotfiles/Scripts/bar-cycle.sh ~/.config/i3/bar-cycle.sh
 ln -s ~/Dotfiles/Scripts/status-wrapper.sh ~/.config/i3/status-wrapper.sh
+ln -s ~/Dotfiles/Scripts/i3status_title_wrapper.py ~/.config/i3/i3status_title_wrapper.py
 
 -- NixOS (Option A - Symlink)
 # Backup: sudo mv /etc/nixos/configuration.nix /etc/nixos/configuration.nix.bak

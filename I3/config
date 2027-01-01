@@ -204,9 +204,15 @@ mode "resize" {
 bar {
         position top
         mode invisible
+        i3bar_command i3bar --transparency
         status_command ~/.config/i3/status-wrapper.sh
         font pango:JetBrainsMono Nerd Font 10
         tray_padding 0
+        colors {
+                background #00000080
+                statusline #ffffff
+                separator  #666666
+        }
 }
 
 
@@ -232,6 +238,9 @@ exec_always --no-startup-id xsetroot -cursor_name left_ptr
 
 # Start with bar hidden and default usage config staged
 exec_always --no-startup-id ~/.config/i3/bar-cycle.sh init
+
+# Compositor for transparency (picom)
+exec_always --no-startup-id picom -b
 
 # Remove title bars on tiled windows, keep a thin border
 default_border pixel 2

@@ -10,7 +10,7 @@ set -u
 ###############################################################################
 
 # Toggle focused window title in the bar: 1 = show, 0 = hide
-SHOW_WINDOW_TITLE=0
+SHOW_WINDOW_TITLE=1
 
 RUNTIME_DIR="${XDG_RUNTIME_DIR:-/tmp}"
 STATE_FILE="$RUNTIME_DIR/i3bar_cycle_state"

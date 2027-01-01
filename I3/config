@@ -86,16 +86,20 @@ bindsym $mod+Right focus right
 #bindsym $mod+Shift+k move down
 #bindsym $mod+Shift+l move up
 #bindsym $mod+Shift+semicolon move right
-bindsym $mod+Shift+h move left
-bindsym $mod+Shift+j move down
-bindsym $mod+Shift+k move up
-bindsym $mod+Shift+l move right
+#bindsym $mod+Shift+h move left
+#bindsym $mod+Shift+j move down
+#bindsym $mod+Shift+k move up
+#bindsym $mod+Shift+l move right
+bindsym $mod+Mod1+h move left
+bindsym $mod+Mod1+j move down
+bindsym $mod+Mod1+k move up
+bindsym $mod+Mod1+l move right
 
 # alternatively, you can use the cursor keys:
-bindsym $mod+Shift+Left move left
-bindsym $mod+Shift+Down move down
-bindsym $mod+Shift+Up move up
-bindsym $mod+Shift+Right move right
+bindsym $mod+Mod1+Left move left
+bindsym $mod+Mod1+Down move down
+bindsym $mod+Mod1+Up move up
+bindsym $mod+Mod1+Right move right
 
 # split in horizontal orientation
 #bindsym $mod+h split h
@@ -162,6 +166,13 @@ bindsym $mod+Shift+8 move container to workspace number $ws8
 bindsym $mod+Shift+9 move container to workspace number $ws9
 bindsym $mod+Shift+0 move container to workspace number $ws10
 
+# Workspace move left right
+bindsym $mod+Shift+h workspace prev
+bindsym $mod+Shift+l workspace next
+
+bindsym $mod+Shift+Left workspace prev
+bindsym $mod+Shift+Right workspace next
+
 # reload the configuration file
 bindsym $mod+Shift+c reload
 # restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
@@ -203,7 +214,7 @@ mode "resize" {
 # finds out, if available)
 bar {
         position top
-        mode invisible
+        mode dock
         i3bar_command i3bar --transparency
         status_command ~/.config/i3/status-wrapper.sh
         font pango:JetBrainsMono Nerd Font 10
@@ -236,8 +247,6 @@ bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOU
 exec_always --no-startup-id xrdb -merge ~/.Xresources
 exec_always --no-startup-id xsetroot -cursor_name left_ptr
 
-# Start with bar hidden and default usage config staged
-exec_always --no-startup-id ~/.config/i3/bar-cycle.sh init
 
 # Compositor for transparency (picom)
 exec_always --no-startup-id picom -b
@@ -249,3 +258,10 @@ default_border pixel 2
 default_floating_border pixel 2
 
 bindsym $mod+Shift+t exec --no-startup-id ~/Dotfiles/Scripts/toggle-all-titles.sh
+
+# Start up workspace 5 with kitty running joeWebUI
+exec --no-startup-id i3-msg 'workspace number 5; exec "kitty zsh -ic '\''joeWebUI; rc=\$?; echo EXIT:\$rc; exec zsh -i'\''"'
+
+# Start with bar hidden and default usage config staged
+exec_always --no-startup-id ~/.config/i3/bar-cycle.sh init
+

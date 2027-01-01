@@ -14,10 +14,10 @@ fi
 
 case "${1:-next}" in
     init)
-        state=0
+        state=1
         printf '%s\n' "$state" > "$STATE_FILE"
         ln -sf "$USAGE_CFG" "$ACTIVE_CFG"
-        i3-msg -q "bar mode invisible"
+        i3-msg -q "bar mode doc"
         ;;
     next)
         state=$(( (state + 1) % 3 ))
